@@ -1,0 +1,76 @@
+{% extends 'Administrator/Header.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScrapcenterList</title>
+</head>
+<body>
+
+   
+    <style>
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .tbl_content {
+        min-width: 1200px; /* makes horizontal scroll appear */
+        border-collapse: collapse;
+    }
+</style>
+   
+<div class="table-container">
+    <table border="4" align="center" class="tbl_content">
+
+        <tr>
+            <td>S.No</td>
+            <td>Name</td>
+            <td>Email</td>
+            <td>Contact</td>
+            <td>Address</td>
+            <td>District</td>
+            <td>Place</td>
+            <td>Photo</td>
+            <td>Proof</td>
+            <td>Action</td>
+        </tr>
+
+        {% for i in scrapcenterdata %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.scrap_name}}</td>
+            <td>{{i.scrap_email}}</td>
+            <td>{{i.scrap_contact}}</td>
+            <td>{{i.scrap_address}}</td>
+            <td>{{i.place.district.district_name}}</td>
+            <td>{{i.place.place_name}}</td>
+            <td><img src="{{i.scrap_photo.url}}" width="200"></td>
+            <td><img src="{{i.scrap_proof.url}}" width="200"></td>
+            <td>
+                {% if i.scrap_status == 0 %}
+                    <a href="{% url 'Administrator:accept' i.id %}">Accept</a>
+                    <a href="{% url 'Administrator:reject' i.id %}">Reject</a>
+                {% elif i.scrap_status == 1 %}
+                    Accepted
+                {% else %}
+                    Rejected
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+</div>
+</body>
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Administrator:ScrapcenterList' %}"
+</script>
+{% endif %}
+{% endblock content %}

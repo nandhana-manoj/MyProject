@@ -1,0 +1,322 @@
+{% extends 'User/Header.html' %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViewRequest</title>
+    <style>
+
+.request-section{
+padding:80px 0;
+background:#f8f9fa;
+}
+
+.request-card{
+
+background:white;
+
+padding:35px;
+
+border-radius:20px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+
+}
+
+.request-title{
+
+text-align:center;
+
+color:#01d28e;
+
+font-weight:700;
+
+margin-bottom:35px;
+
+}
+
+.request-table{
+
+overflow-x:auto;
+
+}
+
+.request-table table{
+
+width:100%;
+
+min-width:1200px;
+
+border-collapse:collapse;
+
+}
+
+.request-table tr:first-child{
+
+background:#01d28e;
+
+color:white;
+
+font-weight:600;
+
+}
+
+.request-table td{
+
+padding:18px;
+
+border:1px solid #eee;
+
+text-align:center;
+
+vertical-align:middle;
+
+}
+
+.request-table img{
+
+width:180px;
+
+height:130px;
+
+object-fit:cover;
+
+border-radius:10px;
+
+margin:5px;
+
+}
+
+.accept-btn{
+
+background:#01d28e;
+
+color:white;
+
+padding:10px 18px;
+
+border-radius:30px;
+
+text-decoration:none;
+
+margin-right:8px;
+
+display:inline-block;
+
+}
+
+.reject-btn{
+
+background:#dc3545;
+
+color:white;
+
+padding:10px 18px;
+
+border-radius:30px;
+
+text-decoration:none;
+
+display:inline-block;
+
+}
+
+.status-accepted{
+
+background:#01d28e;
+
+padding:8px 18px;
+
+border-radius:20px;
+
+color:white;
+
+font-weight:600;
+
+}
+
+.status-rejected{
+
+background:#dc3545;
+
+padding:8px 18px;
+
+border-radius:20px;
+
+color:white;
+
+font-weight:600;
+
+}
+
+</style>
+
+</head>
+<body>
+<form action="post"method="post">
+    {% csrf_token %}
+<section class="request-section">
+
+<div class="container">
+
+<div class="request-card">
+
+<h2 class="request-title">
+
+View Requests
+
+</h2>
+
+<form action="post" method="post">
+
+{% csrf_token %}
+
+<div class="request-table">
+
+<table border="0" align="center">
+
+<tr>
+
+<td>S.No</td>
+
+<td>Vehicle Photo</td>
+
+<td>Vehicle Description</td>
+
+<td>Scrapcenter Name</td>
+
+<td>Scrapcenter Contact</td>
+
+<td>Amount</td>
+
+<td>Remark</td>
+
+<td>Action</td>
+
+</tr>
+
+
+{% for i in requestdata %}
+
+<tr>
+
+<td>
+
+{{forloop.counter}}
+
+</td>
+
+
+<td>
+
+{% for j in i.vehicle.tbl_gallery_set.all %}
+
+<img src="{{j.gallery_file.url}}">
+
+{% endfor %}
+
+</td>
+
+
+<td>
+
+{{i.vehicle.vehicle_description}}
+
+</td>
+
+
+<td>
+
+{{i.scrapcenter.scrap_name}}
+
+</td>
+
+
+<td>
+
+{{i.scrapcenter.scrap_contact}}
+
+</td>
+
+
+<td>
+
+₹ {{i.request_amount}}
+
+</td>
+
+
+<td>
+
+{{i.request_remark}}
+
+</td>
+
+
+<td>
+
+{% if i.request_status == 0 %}
+
+<a href="{% url 'User:Accept' i.id %}"
+
+class="accept-btn">
+
+Accept
+
+</a>
+
+<a href="{% url 'User:Reject' i.id %}"
+
+class="reject-btn">
+
+Reject
+
+</a>
+
+
+{% elif i.request_status == 1 %}
+
+<span class="status-accepted">
+
+Accepted
+
+</span>
+
+
+{% else %}
+
+<span class="status-rejected">
+
+Rejected
+
+</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+</form>
+    
+</body>
+</html>
+{% endblock content %}

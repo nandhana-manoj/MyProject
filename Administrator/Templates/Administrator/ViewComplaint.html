@@ -1,0 +1,82 @@
+{% extends 'Administrator/Header.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Complaint</title>
+</head>
+<body>
+    <form action="" method="post">
+        {% csrf_token %}
+        <div class="col-sm-12 col-xl-6">
+        <div class="bg-light rounded h-100 p-4">
+            <table class="table table-bordered">
+   
+            <tr>
+                <td>S.No</td>
+                <td>User Name</td>
+                <td>Title</td>
+                <td>Content</td>
+                <td>Date</td>
+                <td>Reply</td>
+                <td>Action</td>
+
+            </tr>
+            {% for i in vcdata %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.userid.user_name}}</td>
+                <td>{{i.complaint_title}}</td>
+                <td>{{i.complaint_content}}</td>
+                <td>{{i.complaint_date}}</td>
+                <td>{{i.complaint_reply}}</td>
+                <td>
+                    {% if i.complaint_status == 0 %}
+                    <a href="{% url 'Administrator:Reply' i.id %}">Reply</a>
+                    {% else %}
+                    Replied
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+          <div class="col-sm-12 col-xl-6">
+        <div class="bg-light rounded h-100 p-4">
+            <table class="table table-bordered">
+         
+            <tr>
+                <td>S.No</td>
+                <td>User Name</td>
+                <td>Title</td>
+                <td>Content</td>
+                <td>Date</td>
+                <td>Reply</td>
+                <td>Action</td>
+
+            </tr>
+            {% for i in scrapcenterdata %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.scrapcenterid.scrap_name}}</td>
+                <td>{{i.complaint_title}}</td>
+                <td>{{i.complaint_content}}</td>
+                <td>{{i.complaint_date}}</td>
+                <td>{{i.complaint_reply}}</td>
+                <td>
+                    {% if i.complaint_status == 0 %}
+                    <a href="{% url 'Administrator:Reply' i.id %}">Reply</a>
+                    {% else %}
+                    Replied
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </form>
+   
+</body>
+</html>
+{% endblock content %}

@@ -1,0 +1,430 @@
+{% extends 'User/Header.html' %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VEHICLE</title>
+</head>
+
+<body>
+    <form action="" method="post">
+        {% csrf_token %}
+        <section class="ftco-section">
+            <div class="container">
+
+                <div class="row justify-content-center">
+                    <div class="col-md-10">
+
+                        <div class="card shadow p-5">
+
+                            <div class="text-center mb-4">
+                                <h2 class="font-weight-bold">
+                                    Add Vehicle
+                                </h2>
+                                <p class="text-muted">
+                                    Enter vehicle details for scrap request
+                                </p>
+                            </div>
+
+                            <form action="" method="post">
+
+                                {% csrf_token %}
+
+                                <div class="row">
+
+                                    <div class="col-md-6 mb-3">
+                                        <label>Category</label>
+
+                                        <select name="Category" class="form-control" id="category" required>
+
+                                            <option value="">
+                                                --Select Category--
+                                            </option>
+
+                                            {% for i in category %}
+
+                                            <option value="{{i.id}}">
+                                                {{i.category_name}}
+                                            </option>
+
+                                            {% endfor %}
+
+                                        </select>
+
+                                    </div>
+
+
+                                    <div class="col-md-6 mb-3">
+
+                                        <label>Brand</label>
+
+                                        <select name="brand" class="form-control" id="brand" required>
+
+                                            <option value="">
+                                                --Select Brand--
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+
+                                    <div class="col-md-6 mb-3">
+
+                                        <label>Model</label>
+
+                                        <select name="model" class="form-control" id="model" required>
+
+                                            <option value="">
+                                                --Select Model--
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+
+                                    <div class="col-md-6 mb-3">
+
+                                        <label>Transmission</label>
+
+                                        <select class="form-control" name="scl_transmission" required>
+
+                                            <option value="">
+                                                Select
+                                            </option>
+
+                                            <option>
+                                                Automatic
+                                            </option>
+
+                                            <option>
+                                                Manual
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+
+                                    <div class="col-md-6 mb-3">
+
+                                        <label>Mileage</label>
+
+                                        <input type="text" name="txt_mileage" class="form-control" pattern="[0-9]+"
+                                            required>
+
+                                    </div>
+
+
+                                    <div class="col-md-6 mb-3">
+
+                                        <label>Fuel Type</label>
+
+                                        <select class="form-control" name="scl_fueltype" required>
+
+                                            <option value="">
+                                                Select Fuel Type
+                                            </option>
+
+                                            <option>
+                                                Petrol
+                                            </option>
+
+                                            <option>
+                                                Diesel
+                                            </option>
+
+                                            <option>
+                                                CNG
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+
+                                    <div class="col-md-6 mb-3">
+
+                                        <label>Manufacture Year</label>
+
+                                        <input type="text" class="form-control" name="year" maxlength="4"
+                                            pattern="[0-9]{4}" required>
+
+                                    </div>
+
+
+                                    <div class="col-md-6 mb-3">
+
+                                        <label>Condition</label>
+
+                                        <select class="form-control" name="scl_condition" required>
+
+                                            <option>
+                                                Select
+                                            </option>
+
+                                            <option>
+                                                Bad
+                                            </option>
+
+                                            <option>
+                                                Normal
+                                            </option>
+
+                                            <option>
+                                                Good
+                                            </option>
+
+                                            <option>
+                                                Excellent
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+
+                                    <div class="col-md-6 mb-3">
+
+                                        <label>
+                                            RC Availability
+                                        </label>
+
+                                        <br>
+
+                                        <input type="radio" name="availability" value="True" required>
+
+                                        YES
+
+                                        <input type="radio" name="availability" value="False">
+
+                                        NO
+
+                                    </div>
+
+
+                                    <div class="col-md-6 mb-3">
+
+                                        <label>
+                                            Insurance
+                                        </label>
+
+                                        <br>
+
+                                        <input type="radio" name="insurance" value="True">
+
+                                        YES
+
+                                        <input type="radio" name="insurance" value="False" required>
+
+                                        NO
+
+                                    </div>
+
+
+                                    <div class="col-md-12 mb-3">
+
+                                        <label>Description</label>
+
+                                        <textarea class="form-control" rows="5" name="txt_description"
+                                            placeholder="Vehicle description" required></textarea>
+
+                                    </div>
+
+
+                                    <div class="col-md-12 text-center">
+
+                                        <button class="btn btn-primary px-5">
+
+                                            Submit
+
+                                        </button>
+
+                                        <input type="reset" value="Clear" class="btn btn-danger px-5">
+
+                                    </div>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Vehicle List -->
+
+                <div class="row mt-5">
+
+                    <div class="col-md-12">
+
+                        <div class="card shadow p-4">
+
+                            <h3 class="text-center mb-4">
+
+                                My Vehicles
+
+                            </h3>
+
+                            <div class="table-responsive">
+
+                                <table class="table table-bordered table-hover">
+
+                                    <thead class="thead-dark">
+
+                                        <tr>
+
+                                            <th>SNo</th>
+
+                                            <th>Category</th>
+
+                                            <th>Brand</th>
+
+                                            <th>Model</th>
+
+                                            <th>Mileage</th>
+
+                                            <th>Year</th>
+
+                                            <th>Condition</th>
+
+                                            <th>Actions</th>
+
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody>
+
+                                        {% for i in avdata %}
+
+                                        <tr>
+
+                                            <td>
+                                                {{forloop.counter}}
+                                            </td>
+
+                                            <td>
+                                                {{i.model.brand.category.category_name}}
+                                            </td>
+
+                                            <td>
+                                                {{i.model.brand.brand_name}}
+                                            </td>
+
+                                            <td>
+                                                {{i.model.model_name}}
+                                            </td>
+
+                                            <td>
+                                                {{i.vehicle_mileage}}
+                                            </td>
+
+                                            <td>
+                                                {{i.manufacture_yr}}
+                                            </td>
+
+                                            <td>
+
+                                                <span class="badge badge-success">
+
+                                                    {{i.vehicle_condition}}
+
+                                                </span>
+
+                                            </td>
+
+                                            <td>
+
+                                                <a href="{% url 'User:Gallery' i.id %}" class="btn btn-info btn-sm">
+
+                                                    Gallery
+
+                                                </a>
+
+                                                <a href="{% url 'User:ViewScrapcenter' i.id %}"
+                                                    class="btn btn-primary btn-sm">
+
+                                                    Scrapcenter
+
+                                                </a>
+
+                                                <a href="{% url 'User:deladdvehicle' i.id %}"
+                                                    class="btn btn-danger btn-sm">
+
+                                                    Delete
+
+                                                </a>
+
+                                            </td>
+
+                                        </tr>
+
+                                        {% endfor %}
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+    </form>
+</body>
+
+</html>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    $("#category").change(function () {
+        var did = $(this).val();
+        var ur = "{% url 'Administrator:AjaxBrand' %}"
+        $.ajax({
+            url: ur,
+            data: { did: did, },
+            success: function (data) {
+                $("#brand").html(data);
+            },
+        });
+    });
+</script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    $("#brand").change(function () {
+        var did = $(this).val();
+        var ur = "{% url 'User:AjaxModel' %}"
+        $.ajax({
+            url: ur,
+            data: { did: did, },
+            success: function (data) {
+                $("#model").html(data);
+            },
+        });
+    });
+</script>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location = "{% url 'User:AddVehicle' %}"
+</script>
+{% endif %}
+
+
+{% endblock content %}

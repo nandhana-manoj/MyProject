@@ -1,0 +1,210 @@
+{% extends 'User/Header.html' %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint</title>
+</head>
+<form action="" method="post">
+    {% csrf_token %}
+    <section class="ftco-section">
+    <div class="container">
+
+        <!-- Complaint Form -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-8">
+
+                <div class="card shadow p-4">
+                    <div class="text-center mb-4">
+                        <h2 class="font-weight-bold">Complaint Registration</h2>
+                        <p class="text-muted">Submit your complaint here</p>
+                    </div>
+
+                    <form action="" method="post">
+                        {% csrf_token %}
+
+                        <div class="form-group">
+                            <label>Complaint Title</label>
+                            <input type="text"
+                                   class="form-control"
+                                   name="txt_title"
+                                   placeholder="Enter complaint title"
+                                   minlength="3"
+                                   pattern="^[A-Z]+[a-zA-Z ]*$"
+                                   value="{{editdata.complaint_title}}"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Complaint Content</label>
+
+                            <textarea class="form-control"
+                                      rows="5"
+                                      name="txt_content"
+                                      placeholder="Enter complaint details"
+                                      minlength="3"
+                                      required>{{editdata.complaint_content}}</textarea>
+
+                        </div>
+
+                        <div class="text-center">
+
+                            <button class="btn btn-primary px-4">
+                                Submit
+                            </button>
+
+                            <input type="reset"
+                                   class="btn btn-danger px-4"
+                                   value="Cancel">
+
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Complaint List -->
+
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="card shadow p-4">
+
+                    <h3 class="text-center mb-4">
+                        Complaint History
+                    </h3>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered table-hover">
+
+                            <thead class="thead-dark">
+
+                            <tr>
+                                <th>SNo</th>
+                                <th>Title</th>
+                                <th>Content</th>
+                                <th>Date</th>
+                                <th>Reply</th>
+                                <th colspan="2">Action</th>
+                            </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            {% for i in userdata %}
+
+                            <tr>
+
+                                <td>{{forloop.counter}}</td>
+
+                                <td>
+                                    {{i.complaint_title}}
+                                </td>
+
+                                <td>
+                                    {{i.complaint_content}}
+                                </td>
+
+                                <td>
+                                    {{i.complaint_date}}
+                                </td>
+
+                                <td>
+
+                                    {% if i.complaint_reply %}
+                                        <span class="text-success">
+                                            {{i.complaint_reply}}
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="text-warning">
+                                            Pending
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    <a href="{% url 'User:editcomplaint' i.id %}"
+                                       class="btn btn-warning btn-sm">
+
+                                       Edit
+
+                                    </a>
+
+                                </td>
+
+                                <td>
+
+                                    <a href="{% url 'User:delcomplaint' i.id %}"
+                                       class="btn btn-danger btn-sm">
+
+                                       Delete
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+</form>
+<!-- <table border="10" align="center">
+    <tr>
+        <td>SNo</td>
+        <td>Title</td>
+        <td>Content</td>
+        <td>Date</td>
+        <td>Reply</td>
+        <td>Action</td>
+    </tr>
+       {% for i in userdata %}
+    <tr>
+        <td>{{forloop.counter}}</td>
+        <td>{{i.complaint_title}}</td>
+        <td>{{i.complaint_content}}</td>
+        <td>{{i.complaint_date}}</td>
+        <td>{{i.complaint_reply}}</td>
+        <td><a href="{% url 'User:delcomplaint' i.id %}">Delete</a></td>
+        <td><a href="{% url 'User:editcomplaint' i.id %}">Edit</a></td>
+    </tr>
+        {% endfor %}
+</table> -->
+</body>
+</html>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'User:Complaint' %}"
+</script>
+{% endif %}
+
+
+{% endblock content %}

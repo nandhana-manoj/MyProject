@@ -1,0 +1,271 @@
+{% extends 'User/Header.html' %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GALLERY</title>
+    <style>
+
+.gallery-section{
+padding:80px 0;
+background:#f8f9fa;
+}
+
+.upload-card{
+
+width:500px;
+
+margin:auto;
+
+background:white;
+
+padding:40px;
+
+border-radius:15px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+
+margin-bottom:50px;
+
+}
+
+.gallery-title{
+
+text-align:center;
+
+color:#01d28e;
+
+font-weight:700;
+
+margin-bottom:30px;
+
+}
+
+.upload-card table{
+
+width:100%;
+
+}
+
+.upload-card td{
+
+padding:12px;
+
+}
+
+.upload-card input[type=file]{
+
+width:100%;
+
+padding:12px;
+
+border:1px solid #ddd;
+
+border-radius:8px;
+
+}
+
+.upload-card input[type=submit]{
+
+background:#01d28e;
+
+color:white;
+
+border:none;
+
+padding:10px 25px;
+
+border-radius:30px;
+
+margin-right:10px;
+
+}
+
+.upload-card input[type=reset]{
+
+background:#dc3545;
+
+color:white;
+
+border:none;
+
+padding:10px 25px;
+
+border-radius:30px;
+
+}
+
+.gallery-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+gap:25px;
+
+}
+
+.gallery-item{
+
+background:rgb(255, 255, 255);
+
+padding:20px;
+
+border-radius:15px;
+
+box-shadow:0 10px 25px rgba(0, 0, 0, 0.08);
+
+text-align:center;
+
+}
+
+.gallery-item img{
+
+width:100%;
+
+height:220px;
+
+object-fit:cover;
+
+border-radius:10px;
+
+margin-bottom:15px;
+
+}
+
+.delete-btn{
+
+background:#dc3545;
+
+color:white;
+
+padding:10px 20px;
+
+border-radius:30px;
+
+text-decoration:none;
+
+}
+
+</style>
+
+</head>
+<body>
+    <form action=""method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <section class="gallery-section">
+
+<div class="container">
+
+<div class="upload-card">
+
+<h2 class="gallery-title">
+
+Vehicle Gallery
+
+</h2>
+
+<form action="" method="post" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<table border="0" align="center">
+
+<tr>
+
+<td>
+
+Upload Image
+
+</td>
+
+<td>
+
+<input type="file"
+
+name="txt_image"
+
+accept="image/*"
+
+required>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td colspan="2"
+
+align="center">
+
+<input type="submit"
+
+value="Submit">
+
+<input type="reset"
+
+value="Cancel">
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+
+
+<div class="gallery-grid">
+
+{% for i in galdata %}
+
+<div class="gallery-item">
+
+<h5>
+
+Image {{forloop.counter}}
+
+</h5>
+
+<img src="{{i.gallery_file.url}}">
+
+<br><br>
+
+<a href="{% url 'User:delgallery' i.id vid %}"
+
+class="delete-btn">
+
+Delete
+
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</form>
+
+</div>
+
+</section>
+
+    </form>
+</body>
+</html>
+{% if msg %}
+<script>
+alert("{{msg}}")
+window.location="{% url 'User:Gallery' vid %}"
+</script>
+{% endif %}
+
+
+{% endblock content %}

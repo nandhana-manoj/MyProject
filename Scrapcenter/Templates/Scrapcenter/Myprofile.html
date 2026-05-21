@@ -1,0 +1,274 @@
+{% extends 'Scrapcenter/Header.html' %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYPROFILE</title>
+    <style>
+
+.profile-section{
+padding:90px 0;
+background:#f8f9fa;
+min-height:100vh;
+}
+
+.profile-card{
+
+max-width:650px;
+
+margin:auto;
+
+background:white;
+
+padding:45px;
+
+border-radius:20px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+
+text-align:center;
+
+}
+
+.profile-title{
+
+color:#01d28e;
+
+font-weight:700;
+
+margin-bottom:30px;
+
+}
+
+.profile-img{
+
+width:220px;
+
+height:220px;
+
+object-fit:cover;
+
+border-radius:50%;
+
+border:6px solid #01d28e;
+
+margin-bottom:25px;
+
+}
+
+.profile-card table{
+
+width:100%;
+
+margin-top:20px;
+
+}
+
+.profile-card td{
+
+padding:14px;
+
+border-bottom:1px solid #eee;
+
+text-align:left;
+
+}
+
+.profile-card td:first-child{
+
+font-weight:600;
+
+width:35%;
+
+}
+
+.action-btn{
+
+display:inline-block;
+
+padding:10px 22px;
+
+border-radius:30px;
+
+text-decoration:none;
+
+color:white;
+
+margin:8px;
+
+font-weight:600;
+
+}
+
+.edit-btn{
+
+background:#01d28e;
+
+}
+
+.pass-btn{
+
+background:#f39c12;
+
+}
+
+.home-btn{
+
+background:#3498db;
+
+}
+
+.action-btn:hover{
+
+color:white;
+
+text-decoration:none;
+
+}
+
+</style>
+
+</head>
+<body>
+    <form action=""method="post">
+    {% csrf_token %}
+    <section class="profile-section">
+
+<div class="container">
+
+<div class="profile-card">
+
+<h2 class="profile-title">
+
+My Profile
+
+</h2>
+
+<form action="" method="post">
+
+{% csrf_token %}
+
+<table border="0" align="center">
+
+<tr>
+
+<td colspan="2" align="center">
+
+<img src="{{scrapcenterdata.scrap_photo.url}}"
+
+alt=""
+
+class="profile-img">
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>Name</td>
+
+<td>{{scrapcenterdata.scrap_name}}</td>
+
+</tr>
+
+
+<tr>
+
+<td>Contact</td>
+
+<td>{{scrapcenterdata.scrap_contact}}</td>
+
+</tr>
+
+
+<tr>
+
+<td>Email</td>
+
+<td>{{scrapcenterdata.scrap_email}}</td>
+
+</tr>
+
+
+<tr>
+
+<td>Address</td>
+
+<td>{{scrapcenterdata.scrap_address}}</td>
+
+</tr>
+
+
+<tr>
+
+<td>District</td>
+
+<td>{{scrapcenterdata.place.district.district_name}}</td>
+
+</tr>
+
+
+<tr>
+
+<td>Place</td>
+
+<td>{{scrapcenterdata.place.place_name}}</td>
+
+</tr>
+
+
+<tr>
+
+<td colspan="2" align="center">
+
+<a href="{% url 'Scrapcenter:Editprofile' %}"
+
+class="action-btn edit-btn">
+
+Edit Profile
+
+</a>
+
+
+<a href="{% url 'Scrapcenter:Changepassword' %}"
+
+class="action-btn pass-btn">
+
+Change Password
+
+</a>
+
+
+<a href="{% url 'Scrapcenter:Homepage' %}"
+
+class="action-btn home-btn">
+
+Homepage
+
+</a>
+
+</td>
+
+</tr>
+
+</table>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+    </form>
+    
+</body>
+</html>
+{% endblock content %}

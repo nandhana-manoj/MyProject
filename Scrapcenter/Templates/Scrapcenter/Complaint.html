@@ -1,0 +1,381 @@
+{% extends 'Scrapcenter/Header.html' %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint</title>
+    <style>
+
+.complaint-section{
+padding:80px 0;
+background:#f8f9fa;
+}
+
+.complaint-card{
+
+max-width:650px;
+
+margin:auto;
+
+background:white;
+
+padding:40px;
+
+border-radius:20px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+
+margin-bottom:50px;
+
+}
+
+.complaint-title{
+
+text-align:center;
+
+color:#01d28e;
+
+font-weight:700;
+
+margin-bottom:30px;
+
+}
+
+.complaint-card table{
+
+width:100%;
+
+}
+
+.complaint-card td{
+
+padding:12px;
+
+}
+
+.complaint-card input[type=text]{
+
+width:100%;
+
+padding:12px;
+
+border:1px solid #ddd;
+
+border-radius:8px;
+
+outline:none;
+
+}
+
+.complaint-card input:focus{
+
+border-color:#01d28e;
+
+}
+
+.submit-btn{
+
+background:#01d28e;
+
+color:white;
+
+border:none;
+
+padding:10px 28px;
+
+border-radius:30px;
+
+font-weight:600;
+
+}
+
+.cancel-btn{
+
+background:#dc3545;
+
+color:white;
+
+border:none;
+
+padding:10px 28px;
+
+border-radius:30px;
+
+font-weight:600;
+
+}
+
+.history-card{
+
+background:white;
+
+padding:35px;
+
+border-radius:20px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+
+}
+
+.history-table{
+
+overflow-x:auto;
+
+}
+
+.history-table table{
+
+width:100%;
+
+min-width:900px;
+
+border-collapse:collapse;
+
+}
+
+.history-table tr:first-child{
+
+background:#01d28e;
+
+color:white;
+
+font-weight:600;
+
+}
+
+.history-table td{
+
+padding:15px;
+
+border:1px solid #eee;
+
+text-align:center;
+
+}
+
+.action-btn{
+
+padding:8px 18px;
+
+border-radius:25px;
+
+text-decoration:none;
+
+color:white;
+
+font-size:14px;
+
+}
+
+.delete-btn{
+
+background:#dc3545;
+
+}
+
+.edit-btn{
+
+background:#01d28e;
+
+}
+
+</style>
+
+
+</head>
+<form action="" method="post">
+    {% csrf_token %}
+    <h1 colspan="2" align="center">COMPLAINT</h1>
+        
+   <section class="complaint-section">
+
+<div class="container">
+
+<div class="complaint-card">
+
+<h2 class="complaint-title">
+
+Complaint
+
+</h2>
+
+<form action="" method="post">
+
+{% csrf_token %}
+
+<table border="0" align="center">
+
+<tr>
+
+<td>Title</td>
+
+<td>
+
+<input type="text"
+
+name="txt_title"
+
+required
+
+placeholder="Enter title"
+
+minlength="3"
+
+pattern="^[A-Z]+[a-zA-Z ]*$"
+
+value="{{editdata.complaint_title}}">
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>Content</td>
+
+<td>
+
+<input type="text"
+
+name="txt_content"
+
+required
+
+placeholder="Enter content"
+
+minlength="3"
+
+pattern="^[A-Z]+[a-zA-Z ]*$"
+
+value="{{editdata.complaint_content}}">
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td colspan="2"
+
+align="center">
+
+<input type="submit"
+
+value="Submit"
+
+class="submit-btn">
+
+<input type="reset"
+
+value="Cancel"
+
+class="cancel-btn">
+
+</td>
+
+</tr>
+
+</table>
+
+</form>
+
+</div>
+
+
+
+<div class="history-card">
+
+<h2 class="complaint-title">
+
+Complaint History
+
+</h2>
+
+<div class="history-table">
+
+<table border="0" align="center">
+
+<tr>
+
+<td>SNo</td>
+
+<td>Title</td>
+
+<td>Content</td>
+
+<td>Date</td>
+
+<td>Reply</td>
+
+<td colspan="2">Action</td>
+
+</tr>
+
+
+{% for i in scrapcenterdata %}
+
+<tr>
+
+<td>{{forloop.counter}}</td>
+
+<td>{{i.complaint_title}}</td>
+
+<td>{{i.complaint_content}}</td>
+
+<td>{{i.complaint_date}}</td>
+
+<td>{{i.complaint_reply}}</td>
+
+<td>
+
+<a href="{% url 'Scrapcenter:delcomplaint' i.id %}"
+
+class="action-btn delete-btn">
+
+Delete
+
+</a>
+
+</td>
+
+<td>
+
+<a href="{% url 'Scrapcenter:editcomplaint' i.id %}"
+
+class="action-btn edit-btn">
+
+Edit
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+</body>
+</html>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Scrapcenter:Complaint' %}"
+</script>
+{% endif %}
+{% endblock content %}

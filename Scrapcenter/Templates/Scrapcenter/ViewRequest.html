@@ -1,0 +1,234 @@
+{% extends 'Scrapcenter/Header.html' %}
+
+{% block content %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViewRequest</title>
+
+<style>
+
+.request-section{
+padding:80px 0;
+background:#f8f9fa;
+min-height:100vh;
+}
+
+.request-card{
+
+background:white;
+
+padding:35px;
+
+border-radius:20px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+
+}
+
+.request-title{
+
+text-align:center;
+
+color:#01d28e;
+
+font-weight:700;
+
+margin-bottom:35px;
+
+}
+
+.table-box{
+
+overflow-x:auto;
+
+}
+
+.table-box table{
+
+width:100%;
+
+min-width:1200px;
+
+border-collapse:collapse;
+
+}
+
+.table-box tr:first-child{
+
+background:#01d28e;
+
+color:white;
+
+font-weight:600;
+
+}
+
+.table-box td{
+
+padding:15px;
+
+border:1px solid #eee;
+
+text-align:center;
+
+vertical-align:middle;
+
+}
+
+.vehicle-img{
+
+width:180px;
+
+height:130px;
+
+object-fit:cover;
+
+border-radius:12px;
+
+margin:5px;
+
+}
+
+.reply-btn{
+
+background:#01d28e;
+
+color:white;
+
+padding:10px 22px;
+
+border-radius:30px;
+
+text-decoration:none;
+
+font-weight:600;
+
+display:inline-block;
+
+}
+
+.reply-btn:hover{
+
+color:white;
+
+text-decoration:none;
+
+}
+
+</style>
+
+</head>
+<body>
+<form action=""method="post">
+{% csrf_token %}
+<section class="request-section">
+
+<div class="container">
+
+<div class="request-card">
+
+<h2 class="request-title">
+
+Vehicle Requests
+
+</h2>
+
+<form action="" method="post">
+
+{% csrf_token %}
+
+<div class="table-box">
+
+<table border="0" align="center">
+
+<tr>
+
+<td>S.NO</td>
+
+<td>Vehicle Photo</td>
+
+<td>Vehicle Description</td>
+
+<td>User Name</td>
+
+<td>User Contact</td>
+
+<td>Remark</td>
+
+<td>Amount</td>
+
+<td>Status</td>
+
+</tr>
+
+
+{% for i in requestdata %}
+
+<tr>
+
+<td>{{forloop.counter}}</td>
+
+<td>
+
+{% for j in i.vehicle.tbl_gallery_set.all %}
+
+<img src="{{j.gallery_file.url}}"
+
+alt=""
+
+class="vehicle-img">
+
+{% endfor %}
+
+</td>
+
+
+<td>{{i.vehicle.vehicle_description}}</td>
+
+<td>{{i.vehicle.newuser.user_name}}</td>
+
+<td>{{i.vehicle.newuser.user_contact}}</td>
+
+<td>{{i.request_remark}}</td>
+
+<td>{{i.request_amount}}</td>
+
+
+<td>
+
+<a href="{% url 'Scrapcenter:RequestReply' i.id %}"
+
+class="reply-btn">
+
+Reply
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+</form>
+</body>
+</html>
+
+
+{% endblock content %}

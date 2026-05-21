@@ -1,0 +1,70 @@
+{% extends 'Administrator/Header.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand</title>
+</head>
+
+<body>
+    <form action="" method="post">
+        {% csrf_token %}
+        <div class="col-sm-12 col-xl-6">
+            <div class="bg-light rounded h-100 p-4">
+                <table class="table table-striped">
+                    <tr>
+                        <td>Brand Name</td>
+                        <td><input type="text" name="txt_brand" id="" required placeholder="Enter Brand Name" minlength="3" title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter" pattern="^[A-Z]+[a-zA-Z ]*$" value="{{editdata.brand_name}}"></td>
+                    <tr>
+                        <td>Category</td>
+                        <td>
+                            <select name="Category" id="" required>
+                                <option value="">--select--</option>
+                                {% for i in categorydata %}
+                                <option {% if editdata.category.id == i.id %} selected {% endif %} value="{{i.id}}">
+                                    {{i.category_name}}</option>
+                                {% endfor %}
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" align="center"><input type="submit" value="submit">
+                        <input type="reset" value="cancel"></td>
+                    </tr>
+
+                </table>
+    </form>
+    <div class="col-sm-12 col-xl-6">
+            <div class="bg-light rounded h-100 p-4">
+                <table class="table table-striped">
+        <tr>
+            <td>S.No</td>
+            <td>Brand</td>
+            <td>Category</td>
+            <td>Action</td>
+        </tr>
+        {% for i in branddata %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.brand_name}}</td>
+            <td>{{i.category.category_name}}</td>
+            <td><a href="{% url 'Administrator:delbrand' i.id %}">Delete</a>
+                <a href="{% url 'Administrator:editbrand' i.id %}">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location = "{% url 'Administrator:Brand' %}"
+</script>
+{% endif %}
+{% endblock content %}

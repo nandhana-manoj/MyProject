@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Scholarship</title>
+</head>
+<body>
+<form action="" method="post">
+ {% csrf_token %}
+ <h2><b>Student Scholarship Form</b></h2>
+ <tr>
+    <td>Name:</td>
+    <input type="text" name="txt_name" id=""><br><br>
+    <label>Scholarship(%):</td></label><br>
+    <input type="number" name="scholarship" ><br><br>
+
+    <label>Topic:</label><br>
+    <select name="topic">
+        <option value="DataScience">Data Science</option>
+        <option value="WebDevelopment">Web Development</option>
+        <option value="Machine Learning">Machine Learning</option>
+        </select><br><br>
+    </tr>
+    <tr>
+    
+        <td>Amount</td>
+        <input type="text" name="txt_amount" id=""><br>
+        <input type="submit" value="submit">
+    </tr>
+
+    
+    <h3><u>Result</u></h3>
+    <table border="1" align="left">
+        <tr>
+            
+            <td>Name</td>
+            <td>Topic</td>
+            <td>Scholarship %</td>
+            <td>Original Fee</td>
+            <th>Final Fee</th>
+        </tr>
+        <tr>
+            
+        
+            <td>{{name}}</td>
+            <td>{{topic}}</td>
+            <td>{{scholarship}}</td>
+            <td>{{amount}}</td>
+            <td>{{final_fee}}</td>
+        </tr>
+        
+        
+    </table>
+</form>
+</body>
+</html> 
+    

@@ -1,0 +1,283 @@
+{% extends 'User/Header.html' %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYPROFILE</title>
+    <style>
+
+.profile-section{
+padding:80px 0;
+background:#f8f9fa;
+}
+
+.profile-card{
+
+width:650px;
+
+margin:auto;
+
+background:white;
+
+padding:40px;
+
+border-radius:20px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+
+}
+
+.profile-img{
+
+text-align:center;
+
+margin-bottom:30px;
+
+}
+
+.profile-img img{
+
+width:180px;
+
+height:180px;
+
+border-radius:50%;
+
+object-fit:cover;
+
+border:6px solid #01d28e;
+
+}
+
+.profile-title{
+
+text-align:center;
+
+color:#01d28e;
+
+font-weight:700;
+
+margin-bottom:30px;
+
+}
+
+.profile-card table{
+
+width:100%;
+
+}
+
+.profile-card td{
+
+padding:15px;
+
+border-bottom:1px solid #eee;
+
+}
+
+.profile-card td:first-child{
+
+font-weight:600;
+
+width:180px;
+
+color:#444;
+
+}
+
+.profile-btn{
+
+background:#01d28e;
+
+color:white;
+
+padding:10px 20px;
+
+border-radius:30px;
+
+text-decoration:none;
+
+margin:5px;
+
+display:inline-block;
+
+}
+
+.home-btn{
+
+background:#343a40;
+
+}
+
+</style>
+
+</head>
+<body>
+    <form action=""method="post">
+    {% csrf_token %}
+    <section class="profile-section">
+
+<div class="container">
+
+<div class="profile-card">
+
+<h2 class="profile-title">
+
+My Profile
+
+</h2>
+
+<form action="" method="post">
+
+{% csrf_token %}
+
+<table border="0" align="center">
+
+<tr>
+
+<td colspan="2">
+
+<div class="profile-img">
+
+<img src="{{userdata.user_photo.url}}">
+
+</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Name</td>
+
+<td>
+
+{{userdata.user_name}}
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>Contact</td>
+
+<td>
+
+{{userdata.user_contact}}
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>Email</td>
+
+<td>
+
+{{userdata.user_email}}
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>Address</td>
+
+<td>
+
+{{userdata.user_address}}
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>District</td>
+
+<td>
+
+{{userdata.place.district.district_name}}
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>Place</td>
+
+<td>
+
+{{userdata.place.place_name}}
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td colspan="3"
+
+align="center">
+
+<a href="{% url 'User:Editprofile' %}"
+
+class="profile-btn">
+
+Edit Profile
+
+</a>
+
+
+<a href="{% url 'User:Changepassword' %}"
+
+class="profile-btn">
+
+Change Password
+
+</a>
+
+
+<a href="{% url 'User:homepage' %}"
+
+class="profile-btn home-btn">
+
+Home Page
+
+</a>
+
+</td>
+
+</tr>
+
+</table>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+    </form>
+    
+</body>
+</html>
+
+{% endblock content %}

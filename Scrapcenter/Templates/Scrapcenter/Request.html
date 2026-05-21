@@ -1,0 +1,229 @@
+{% extends 'Scrapcenter/Header.html' %}
+
+{% block content %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request</title>
+    <style>
+
+.request-section{
+padding:90px 0;
+background:#f8f9fa;
+min-height:100vh;
+}
+
+.request-card{
+
+width:550px;
+
+margin:auto;
+
+background:white;
+
+padding:45px;
+
+border-radius:20px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+
+}
+
+.request-title{
+
+text-align:center;
+
+color:#01d28e;
+
+font-weight:700;
+
+margin-bottom:35px;
+
+}
+
+.request-card table{
+
+width:100%;
+
+}
+
+.request-card td{
+
+padding:14px;
+
+}
+
+.request-card input[type=text]{
+
+width:100%;
+
+height:50px;
+
+padding-left:15px;
+
+border:1px solid #ddd;
+
+border-radius:8px;
+
+outline:none;
+
+}
+
+.request-card input:focus{
+
+border-color:#01d28e;
+
+}
+
+.submit-btn{
+
+background:#01d28e;
+
+color:white;
+
+border:none;
+
+padding:10px 28px;
+
+border-radius:30px;
+
+font-weight:600;
+
+}
+
+.cancel-btn{
+
+background:#dc3545;
+
+color:white;
+
+border:none;
+
+padding:10px 28px;
+
+border-radius:30px;
+
+margin-left:10px;
+
+font-weight:600;
+
+}
+
+</style>
+
+
+</head>
+<body>
+<form action="" method="post">
+    {%  csrf_token %}
+        <section class="request-section">
+
+<div class="container">
+
+<div class="request-card">
+
+<h2 class="request-title">
+
+Send Offer Request
+
+</h2>
+
+<form action="" method="post">
+
+{% csrf_token %}
+
+<table border="0" align="center">
+
+<tr>
+
+<td>Offered Amount</td>
+
+<td>
+
+<input type="text"
+
+name="txt_amount"
+
+required
+
+pattern="^[1-9][0-9]*$"
+
+title="Amount must contain only numbers and should be greater than 0">
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>Remark</td>
+
+<td>
+
+<input type="text"
+
+name="txt_remark"
+
+required
+
+placeholder="Enter remark"
+
+minlength="3"
+
+pattern="^[A-Z]+[a-zA-Z ]*$">
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td colspan="2"
+
+align="center">
+
+<input type="submit"
+
+value="Submit"
+
+class="submit-btn">
+
+<input type="reset"
+
+value="Cancel"
+
+class="cancel-btn">
+
+</td>
+
+</tr>
+
+</table>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+</form>  
+</body>
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Scrapcenter:Request' vid %}"
+</script>
+{% endif %}
+
+{% endblock content %}

@@ -1,0 +1,262 @@
+{% extends 'User/Header.html' %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viewscrapcenter</title>
+    <style>
+
+.scrap-section{
+padding:80px 0;
+background:#f8f9fa;
+}
+
+.scrap-card{
+
+background:white;
+
+padding:35px;
+
+border-radius:20px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+
+}
+
+.scrap-title{
+
+text-align:center;
+
+color:#01d28e;
+
+font-weight:700;
+
+margin-bottom:35px;
+
+}
+
+.scrap-table{
+
+overflow-x:auto;
+
+}
+
+.scrap-table table{
+
+width:100%;
+
+min-width:1200px;
+
+border-collapse:collapse;
+
+}
+
+.scrap-table tr:first-child{
+
+background:#01d28e;
+
+color:white;
+
+font-weight:600;
+
+}
+
+.scrap-table td{
+
+padding:18px;
+
+border:1px solid #eee;
+
+text-align:center;
+
+vertical-align:middle;
+
+}
+
+.scrap-table img{
+
+width:180px;
+
+height:180px;
+
+object-fit:cover;
+
+border-radius:12px;
+
+border:4px solid #01d28e;
+
+}
+
+.request-btn{
+
+background:#01d28e;
+
+color:white;
+
+padding:10px 20px;
+
+border-radius:30px;
+
+text-decoration:none;
+
+font-weight:600;
+
+display:inline-block;
+
+}
+
+.request-btn:hover{
+
+color:white;
+
+text-decoration:none;
+
+}
+
+</style>
+</head>
+
+<body>
+    <form action="" method="post">
+        {% csrf_token %}
+
+        <section class="scrap-section">
+
+<div class="container">
+
+<div class="scrap-card">
+
+<h2 class="scrap-title">
+
+View Scrap Centers
+
+</h2>
+
+<form action="" method="post">
+
+{% csrf_token %}
+
+<div class="scrap-table">
+
+<table border="0" align="center">
+
+<tr>
+
+<td>S.No</td>
+
+<td>Name</td>
+
+<td>Email</td>
+
+<td>Contact</td>
+
+<td>Address</td>
+
+<td>District</td>
+
+<td>Place</td>
+
+<td>Photo</td>
+
+<td>Action</td>
+
+</tr>
+
+
+{% for i in scrapcenterdata %}
+
+<tr>
+
+<td>
+
+{{forloop.counter}}
+
+</td>
+
+
+<td>
+
+{{i.scrap_name}}
+
+</td>
+
+
+<td>
+
+{{i.scrap_email}}
+
+</td>
+
+
+<td>
+
+{{i.scrap_contact}}
+
+</td>
+
+
+<td>
+
+{{i.scrap_address}}
+
+</td>
+
+
+<td>
+
+{{i.place.district.district_name}}
+
+</td>
+
+
+<td>
+
+{{i.place.place_name}}
+
+</td>
+
+
+<td>
+
+<img src="{{i.scrap_photo.url}}">
+
+</td>
+
+
+<td>
+
+<a href="{% url 'User:Request' vid i.id %}"
+
+class="request-btn">
+
+Request
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+    </form>
+</body>
+
+</html>
+{% endblock content %}
